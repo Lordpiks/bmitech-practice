@@ -1,0 +1,1075 @@
+{
+  "meta": {
+    "generated_at": "2026-11-29T22:59:46+03:00",
+    "catalog": "G:\\Проект по умолчанию\\bmitech-practice\\workspace\\works\\nut-01\\food_catalog.json",
+    "runs_dir": "G:\\Проект по умолчанию\\bmitech-practice\\workspace\\works\\nut-01\\out\\runs\\MiMo_v1",
+    "output": "G:\\Проект по умолчанию\\bmitech-practice\\workspace\\works\\nut-01\\out\\metrics_mimo.json",
+    "model": "MiMo_v1",
+    "n_catalog_dishes": 23,
+    "n_prediction_files": 23,
+    "n_matched": 23,
+    "n_valid": 23,
+    "n_failed": 0,
+    "python_version": "3.11.6",
+    "definitions": {
+      "mae_percent": "|pred - true| / max(true, floor) * 100; MAE_i — среднее по 4 нутриентам; итог — среднее MAE_i по всем блюдам.",
+      "match_percent": "Доля пар «блюдо × нутриент» с ошибкой <= tolerance; итог — hits / (n_dishes * 4) * 100.",
+      "match_basis": "nutrient_pair_error <= tolerance",
+      "tolerance_percent": 20.0,
+      "floors": {
+        "kcal": 10.0,
+        "protein": 1.0,
+        "fat": 1.0,
+        "carbs": 1.0
+      },
+      "failed_dish_policy": "Нет валидного JSON или хотя бы одного из полей kcal/protein/fat/carbs -> MAE_i = 100 %, все hit = 0."
+    },
+    "warnings": []
+  },
+  "summary": {
+    "n_dishes": 23,
+    "n_valid": 23,
+    "n_failed": 0,
+    "pairs": 92,
+    "hits": 45,
+    "mae_percent": 28.2912,
+    "match_percent": 48.913,
+    "mae_percent_valid": 28.2912,
+    "match_percent_valid": 48.913,
+    "mae_threshold": 15.0,
+    "match_threshold": 80.0,
+    "mae_threshold_passed": false,
+    "match_threshold_passed": false
+  },
+  "nutrients": {
+    "kcal": {
+      "label": "Калории",
+      "unit": "ккал",
+      "floor": 10.0,
+      "n": 23,
+      "n_valid": 23,
+      "mae_percent": 19.3587,
+      "mae_percent_valid": 19.3587,
+      "match_percent": 56.5217,
+      "match_percent_valid": 56.5217,
+      "hits": 13,
+      "bias_percent": -8.9617,
+      "mean_reference": 673.95,
+      "mean_predicted": 591.39
+    },
+    "protein": {
+      "label": "Белки",
+      "unit": "г",
+      "floor": 1.0,
+      "n": 23,
+      "n_valid": 23,
+      "mae_percent": 27.2289,
+      "mae_percent_valid": 27.2289,
+      "match_percent": 65.2174,
+      "match_percent_valid": 65.2174,
+      "hits": 15,
+      "bias_percent": 11.4058,
+      "mean_reference": 30.1,
+      "mean_predicted": 32.77
+    },
+    "fat": {
+      "label": "Жиры",
+      "unit": "г",
+      "floor": 1.0,
+      "n": 23,
+      "n_valid": 23,
+      "mae_percent": 38.5622,
+      "mae_percent_valid": 38.5622,
+      "match_percent": 34.7826,
+      "match_percent_valid": 34.7826,
+      "hits": 8,
+      "bias_percent": -1.469,
+      "mean_reference": 30.39,
+      "mean_predicted": 27.48
+    },
+    "carbs": {
+      "label": "Углеводы",
+      "unit": "г",
+      "floor": 1.0,
+      "n": 23,
+      "n_valid": 23,
+      "mae_percent": 28.0151,
+      "mae_percent_valid": 28.0151,
+      "match_percent": 39.1304,
+      "match_percent_valid": 39.1304,
+      "hits": 9,
+      "bias_percent": -17.2139,
+      "mean_reference": 69.29,
+      "mean_predicted": 51.64
+    }
+  },
+  "dishes": [
+    {
+      "dish_id": "NUT-01-001",
+      "dish_key": "dish_01",
+      "name": "Биг Спешиал ролл Три сыра",
+      "status": "ok",
+      "prediction_file": "dish_01.json",
+      "reference": {
+        "kcal": 548.0,
+        "protein": 30.0,
+        "fat": 33.0,
+        "carbs": 33.0
+      },
+      "predicted": {
+        "kcal": 647.0,
+        "protein": 37.2,
+        "fat": 31.5,
+        "carbs": 52.0
+      },
+      "errors_percent": {
+        "kcal": 18.0657,
+        "protein": 24.0,
+        "fat": 4.5455,
+        "carbs": 57.5758
+      },
+      "signed_errors_percent": {
+        "kcal": 18.0657,
+        "protein": 24.0,
+        "fat": -4.5455,
+        "carbs": 57.5758
+      },
+      "mae_percent": 26.0467,
+      "hits": {
+        "kcal": true,
+        "protein": false,
+        "fat": true,
+        "carbs": false
+      },
+      "match_percent": 50.0,
+      "reference_ingredients": 11,
+      "predicted_components": 6,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-002",
+      "dish_key": "dish_02",
+      "name": "Чизбургер",
+      "status": "ok",
+      "prediction_file": "dish_02.json",
+      "reference": {
+        "kcal": 291.0,
+        "protein": 14.0,
+        "fat": 11.0,
+        "carbs": 33.0
+      },
+      "predicted": {
+        "kcal": 271.0,
+        "protein": 16.6,
+        "fat": 9.8,
+        "carbs": 26.1
+      },
+      "errors_percent": {
+        "kcal": 6.8729,
+        "protein": 18.5714,
+        "fat": 10.9091,
+        "carbs": 20.9091
+      },
+      "signed_errors_percent": {
+        "kcal": -6.8729,
+        "protein": 18.5714,
+        "fat": -10.9091,
+        "carbs": -20.9091
+      },
+      "mae_percent": 14.3156,
+      "hits": {
+        "kcal": true,
+        "protein": true,
+        "fat": true,
+        "carbs": false
+      },
+      "match_percent": 75.0,
+      "reference_ingredients": 8,
+      "predicted_components": 5,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-003",
+      "dish_key": "dish_03",
+      "name": "Картофель фри (маленькая порция)",
+      "status": "ok",
+      "prediction_file": "dish_03.json",
+      "reference": {
+        "kcal": 220.0,
+        "protein": 2.6,
+        "fat": 10.0,
+        "carbs": 28.0
+      },
+      "predicted": {
+        "kcal": 203.0,
+        "protein": 2.2,
+        "fat": 9.0,
+        "carbs": 29.0
+      },
+      "errors_percent": {
+        "kcal": 7.7273,
+        "protein": 15.3846,
+        "fat": 10.0,
+        "carbs": 3.5714
+      },
+      "signed_errors_percent": {
+        "kcal": -7.7273,
+        "protein": -15.3846,
+        "fat": -10.0,
+        "carbs": 3.5714
+      },
+      "mae_percent": 9.1708,
+      "hits": {
+        "kcal": true,
+        "protein": true,
+        "fat": true,
+        "carbs": true
+      },
+      "match_percent": 100.0,
+      "reference_ingredients": 3,
+      "predicted_components": 2,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-004",
+      "dish_key": "dish_04",
+      "name": "Наггетсы (9 шт.)",
+      "status": "ok",
+      "prediction_file": "dish_04.json",
+      "reference": {
+        "kcal": 397.0,
+        "protein": 25.0,
+        "fat": 21.0,
+        "carbs": 28.0
+      },
+      "predicted": {
+        "kcal": 467.0,
+        "protein": 25.0,
+        "fat": 29.0,
+        "carbs": 22.0
+      },
+      "errors_percent": {
+        "kcal": 17.6322,
+        "protein": 0.0,
+        "fat": 38.0952,
+        "carbs": 21.4286
+      },
+      "signed_errors_percent": {
+        "kcal": 17.6322,
+        "protein": 0.0,
+        "fat": 38.0952,
+        "carbs": -21.4286
+      },
+      "mae_percent": 19.289,
+      "hits": {
+        "kcal": true,
+        "protein": true,
+        "fat": false,
+        "carbs": false
+      },
+      "match_percent": 50.0,
+      "reference_ingredients": 5,
+      "predicted_components": 1,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-005",
+      "dish_key": "dish_05",
+      "name": "Пепперони (30 см, традиционное тесто)",
+      "status": "ok",
+      "prediction_file": "dish_05.json",
+      "reference": {
+        "kcal": 1561.5,
+        "protein": 63.3,
+        "fat": 62.7,
+        "carbs": 175.5
+      },
+      "predicted": {
+        "kcal": 1491.0,
+        "protein": 80.0,
+        "fat": 59.0,
+        "carbs": 146.0
+      },
+      "errors_percent": {
+        "kcal": 4.5149,
+        "protein": 26.3823,
+        "fat": 5.9011,
+        "carbs": 16.8091
+      },
+      "signed_errors_percent": {
+        "kcal": -4.5149,
+        "protein": 26.3823,
+        "fat": -5.9011,
+        "carbs": -16.8091
+      },
+      "mae_percent": 13.4019,
+      "hits": {
+        "kcal": true,
+        "protein": false,
+        "fat": true,
+        "carbs": true
+      },
+      "match_percent": 75.0,
+      "reference_ingredients": 4,
+      "predicted_components": 4,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-006",
+      "dish_key": "dish_06",
+      "name": "Гавайская (30 см, традиционное тесто)",
+      "status": "ok",
+      "prediction_file": "dish_06.json",
+      "reference": {
+        "kcal": 1456.1,
+        "protein": 60.2,
+        "fat": 45.4,
+        "carbs": 191.2
+      },
+      "predicted": {
+        "kcal": 882.0,
+        "protein": 48.9,
+        "fat": 33.4,
+        "carbs": 93.8
+      },
+      "errors_percent": {
+        "kcal": 39.4272,
+        "protein": 18.7708,
+        "fat": 26.4317,
+        "carbs": 50.9414
+      },
+      "signed_errors_percent": {
+        "kcal": -39.4272,
+        "protein": -18.7708,
+        "fat": -26.4317,
+        "carbs": -50.9414
+      },
+      "mae_percent": 33.8928,
+      "hits": {
+        "kcal": false,
+        "protein": true,
+        "fat": false,
+        "carbs": false
+      },
+      "match_percent": 25.0,
+      "reference_ingredients": 5,
+      "predicted_components": 4,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-007",
+      "dish_key": "dish_07",
+      "name": "Ветчина и грибы (30 см, традиционное тесто)",
+      "status": "ok",
+      "prediction_file": "dish_07.json",
+      "reference": {
+        "kcal": 1443.7,
+        "protein": 69.6,
+        "fat": 47.2,
+        "carbs": 175.2
+      },
+      "predicted": {
+        "kcal": 1471.0,
+        "protein": 70.0,
+        "fat": 74.0,
+        "carbs": 128.0
+      },
+      "errors_percent": {
+        "kcal": 1.891,
+        "protein": 0.5747,
+        "fat": 56.7797,
+        "carbs": 26.9406
+      },
+      "signed_errors_percent": {
+        "kcal": 1.891,
+        "protein": 0.5747,
+        "fat": 56.7797,
+        "carbs": -26.9406
+      },
+      "mae_percent": 21.5465,
+      "hits": {
+        "kcal": true,
+        "protein": true,
+        "fat": false,
+        "carbs": false
+      },
+      "match_percent": 50.0,
+      "reference_ingredients": 5,
+      "predicted_components": 6,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-008",
+      "dish_key": "dish_08",
+      "name": "Терияки (30 см, традиционное тесто)",
+      "status": "ok",
+      "prediction_file": "dish_08.json",
+      "reference": {
+        "kcal": 1369.5,
+        "protein": 54.1,
+        "fat": 45.6,
+        "carbs": 186.0
+      },
+      "predicted": {
+        "kcal": 1138.0,
+        "protein": 63.0,
+        "fat": 54.0,
+        "carbs": 97.0
+      },
+      "errors_percent": {
+        "kcal": 16.904,
+        "protein": 16.451,
+        "fat": 18.4211,
+        "carbs": 47.8495
+      },
+      "signed_errors_percent": {
+        "kcal": -16.904,
+        "protein": 16.451,
+        "fat": 18.4211,
+        "carbs": -47.8495
+      },
+      "mae_percent": 24.9064,
+      "hits": {
+        "kcal": true,
+        "protein": true,
+        "fat": true,
+        "carbs": false
+      },
+      "match_percent": 75.0,
+      "reference_ingredients": 7,
+      "predicted_components": 7,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-009",
+      "dish_key": "dish_09",
+      "name": "Греческий салат",
+      "status": "ok",
+      "prediction_file": "dish_09.json",
+      "reference": {
+        "kcal": 320.0,
+        "protein": 11.0,
+        "fat": 25.0,
+        "carbs": 12.0
+      },
+      "predicted": {
+        "kcal": 251.0,
+        "protein": 11.5,
+        "fat": 19.5,
+        "carbs": 10.4
+      },
+      "errors_percent": {
+        "kcal": 21.5625,
+        "protein": 4.5455,
+        "fat": 22.0,
+        "carbs": 13.3333
+      },
+      "signed_errors_percent": {
+        "kcal": -21.5625,
+        "protein": 4.5455,
+        "fat": -22.0,
+        "carbs": -13.3333
+      },
+      "mae_percent": 15.3603,
+      "hits": {
+        "kcal": false,
+        "protein": true,
+        "fat": false,
+        "carbs": true
+      },
+      "match_percent": 50.0,
+      "reference_ingredients": 5,
+      "predicted_components": 8,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-010",
+      "dish_key": "dish_10",
+      "name": "Боул с киноа и овощами",
+      "status": "ok",
+      "prediction_file": "dish_10.json",
+      "reference": {
+        "kcal": 480.0,
+        "protein": 21.0,
+        "fat": 16.0,
+        "carbs": 62.0
+      },
+      "predicted": {
+        "kcal": 503.0,
+        "protein": 22.7,
+        "fat": 24.3,
+        "carbs": 49.8
+      },
+      "errors_percent": {
+        "kcal": 4.7917,
+        "protein": 8.0952,
+        "fat": 51.875,
+        "carbs": 19.6774
+      },
+      "signed_errors_percent": {
+        "kcal": 4.7917,
+        "protein": 8.0952,
+        "fat": 51.875,
+        "carbs": -19.6774
+      },
+      "mae_percent": 21.1098,
+      "hits": {
+        "kcal": true,
+        "protein": true,
+        "fat": false,
+        "carbs": true
+      },
+      "match_percent": 75.0,
+      "reference_ingredients": 5,
+      "predicted_components": 10,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-011",
+      "dish_key": "dish_11",
+      "name": "Овсяная каша с ягодами и маслом",
+      "status": "ok",
+      "prediction_file": "dish_11.json",
+      "reference": {
+        "kcal": 380.0,
+        "protein": 12.0,
+        "fat": 14.0,
+        "carbs": 52.0
+      },
+      "predicted": {
+        "kcal": 260.0,
+        "protein": 7.0,
+        "fat": 4.0,
+        "carbs": 49.0
+      },
+      "errors_percent": {
+        "kcal": 31.5789,
+        "protein": 41.6667,
+        "fat": 71.4286,
+        "carbs": 5.7692
+      },
+      "signed_errors_percent": {
+        "kcal": -31.5789,
+        "protein": -41.6667,
+        "fat": -71.4286,
+        "carbs": -5.7692
+      },
+      "mae_percent": 37.6109,
+      "hits": {
+        "kcal": false,
+        "protein": false,
+        "fat": false,
+        "carbs": true
+      },
+      "match_percent": 25.0,
+      "reference_ingredients": 5,
+      "predicted_components": 2,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-012",
+      "dish_key": "dish_12",
+      "name": "Суп-борщ с говядиной",
+      "status": "ok",
+      "prediction_file": "dish_12.json",
+      "reference": {
+        "kcal": 290.0,
+        "protein": 14.0,
+        "fat": 12.0,
+        "carbs": 30.0
+      },
+      "predicted": {
+        "kcal": 255.0,
+        "protein": 12.8,
+        "fat": 13.5,
+        "carbs": 23.9
+      },
+      "errors_percent": {
+        "kcal": 12.069,
+        "protein": 8.5714,
+        "fat": 12.5,
+        "carbs": 20.3333
+      },
+      "signed_errors_percent": {
+        "kcal": -12.069,
+        "protein": -8.5714,
+        "fat": 12.5,
+        "carbs": -20.3333
+      },
+      "mae_percent": 13.3684,
+      "hits": {
+        "kcal": true,
+        "protein": true,
+        "fat": true,
+        "carbs": false
+      },
+      "match_percent": 75.0,
+      "reference_ingredients": 5,
+      "predicted_components": 5,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-013",
+      "dish_key": "dish_13",
+      "name": "Суши-сет (8 шт.)",
+      "status": "ok",
+      "prediction_file": "dish_13.json",
+      "reference": {
+        "kcal": 440.0,
+        "protein": 22.0,
+        "fat": 9.0,
+        "carbs": 68.0
+      },
+      "predicted": {
+        "kcal": 338.0,
+        "protein": 25.5,
+        "fat": 6.3,
+        "carbs": 44.0
+      },
+      "errors_percent": {
+        "kcal": 23.1818,
+        "protein": 15.9091,
+        "fat": 30.0,
+        "carbs": 35.2941
+      },
+      "signed_errors_percent": {
+        "kcal": -23.1818,
+        "protein": 15.9091,
+        "fat": -30.0,
+        "carbs": -35.2941
+      },
+      "mae_percent": 26.0963,
+      "hits": {
+        "kcal": false,
+        "protein": true,
+        "fat": false,
+        "carbs": false
+      },
+      "match_percent": 25.0,
+      "reference_ingredients": 5,
+      "predicted_components": 9,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-014",
+      "dish_key": "dish_14",
+      "name": "Плов с говядиной",
+      "status": "ok",
+      "prediction_file": "dish_14.json",
+      "reference": {
+        "kcal": 620.0,
+        "protein": 24.0,
+        "fat": 24.0,
+        "carbs": 78.0
+      },
+      "predicted": {
+        "kcal": 510.0,
+        "protein": 9.0,
+        "fat": 9.0,
+        "carbs": 94.0
+      },
+      "errors_percent": {
+        "kcal": 17.7419,
+        "protein": 62.5,
+        "fat": 62.5,
+        "carbs": 20.5128
+      },
+      "signed_errors_percent": {
+        "kcal": -17.7419,
+        "protein": -62.5,
+        "fat": -62.5,
+        "carbs": 20.5128
+      },
+      "mae_percent": 40.8137,
+      "hits": {
+        "kcal": true,
+        "protein": false,
+        "fat": false,
+        "carbs": false
+      },
+      "match_percent": 25.0,
+      "reference_ingredients": 5,
+      "predicted_components": 5,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-015",
+      "dish_key": "dish_15",
+      "name": "Шаурма с курицей",
+      "status": "ok",
+      "prediction_file": "dish_15.json",
+      "reference": {
+        "kcal": 690.0,
+        "protein": 38.0,
+        "fat": 31.0,
+        "carbs": 62.0
+      },
+      "predicted": {
+        "kcal": 814.0,
+        "protein": 53.0,
+        "fat": 63.0,
+        "carbs": 8.0
+      },
+      "errors_percent": {
+        "kcal": 17.971,
+        "protein": 39.4737,
+        "fat": 103.2258,
+        "carbs": 87.0968
+      },
+      "signed_errors_percent": {
+        "kcal": 17.971,
+        "protein": 39.4737,
+        "fat": 103.2258,
+        "carbs": -87.0968
+      },
+      "mae_percent": 61.9418,
+      "hits": {
+        "kcal": true,
+        "protein": false,
+        "fat": false,
+        "carbs": false
+      },
+      "match_percent": 25.0,
+      "reference_ingredients": 5,
+      "predicted_components": 2,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-016",
+      "dish_key": "dish_16",
+      "name": "Пицца Маргарита",
+      "status": "ok",
+      "prediction_file": "dish_16.json",
+      "reference": {
+        "kcal": 850.0,
+        "protein": 34.0,
+        "fat": 30.0,
+        "carbs": 110.0
+      },
+      "predicted": {
+        "kcal": 818.0,
+        "protein": 32.5,
+        "fat": 31.4,
+        "carbs": 102.1
+      },
+      "errors_percent": {
+        "kcal": 3.7647,
+        "protein": 4.4118,
+        "fat": 4.6667,
+        "carbs": 7.1818
+      },
+      "signed_errors_percent": {
+        "kcal": -3.7647,
+        "protein": -4.4118,
+        "fat": 4.6667,
+        "carbs": -7.1818
+      },
+      "mae_percent": 5.0062,
+      "hits": {
+        "kcal": true,
+        "protein": true,
+        "fat": true,
+        "carbs": true
+      },
+      "match_percent": 100.0,
+      "reference_ingredients": 5,
+      "predicted_components": 5,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-017",
+      "dish_key": "dish_17",
+      "name": "Хачапури по-аджарски",
+      "status": "ok",
+      "prediction_file": "dish_17.json",
+      "reference": {
+        "kcal": 620.0,
+        "protein": 29.3,
+        "fat": 31.8,
+        "carbs": 54.5
+      },
+      "predicted": {
+        "kcal": 493.0,
+        "protein": 32.0,
+        "fat": 40.0,
+        "carbs": 4.0
+      },
+      "errors_percent": {
+        "kcal": 20.4839,
+        "protein": 9.215,
+        "fat": 25.7862,
+        "carbs": 92.6606
+      },
+      "signed_errors_percent": {
+        "kcal": -20.4839,
+        "protein": 9.215,
+        "fat": 25.7862,
+        "carbs": -92.6606
+      },
+      "mae_percent": 37.0364,
+      "hits": {
+        "kcal": false,
+        "protein": true,
+        "fat": false,
+        "carbs": false
+      },
+      "match_percent": 25.0,
+      "reference_ingredients": 5,
+      "predicted_components": 3,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-018",
+      "dish_key": "dish_18",
+      "name": "Хинкали с говядиной-свининой",
+      "status": "ok",
+      "prediction_file": "dish_18.json",
+      "reference": {
+        "kcal": 157.0,
+        "protein": 6.9,
+        "fat": 3.9,
+        "carbs": 23.7
+      },
+      "predicted": {
+        "kcal": 228.0,
+        "protein": 13.5,
+        "fat": 7.9,
+        "carbs": 29.6
+      },
+      "errors_percent": {
+        "kcal": 45.2229,
+        "protein": 95.6522,
+        "fat": 102.5641,
+        "carbs": 24.8945
+      },
+      "signed_errors_percent": {
+        "kcal": 45.2229,
+        "protein": 95.6522,
+        "fat": 102.5641,
+        "carbs": 24.8945
+      },
+      "mae_percent": 67.0834,
+      "hits": {
+        "kcal": false,
+        "protein": false,
+        "fat": false,
+        "carbs": false
+      },
+      "match_percent": 0.0,
+      "reference_ingredients": 3,
+      "predicted_components": 3,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-019",
+      "dish_key": "dish_19",
+      "name": "Свиной шашлык",
+      "status": "ok",
+      "prediction_file": "dish_19.json",
+      "reference": {
+        "kcal": 599.0,
+        "protein": 23.9,
+        "fat": 54.2,
+        "carbs": 3.8
+      },
+      "predicted": {
+        "kcal": 404.0,
+        "protein": 39.8,
+        "fat": 25.1,
+        "carbs": 3.0
+      },
+      "errors_percent": {
+        "kcal": 32.5543,
+        "protein": 66.5272,
+        "fat": 53.69,
+        "carbs": 21.0526
+      },
+      "signed_errors_percent": {
+        "kcal": -32.5543,
+        "protein": 66.5272,
+        "fat": -53.69,
+        "carbs": -21.0526
+      },
+      "mae_percent": 43.456,
+      "hits": {
+        "kcal": false,
+        "protein": false,
+        "fat": false,
+        "carbs": false
+      },
+      "match_percent": 0.0,
+      "reference_ingredients": 4,
+      "predicted_components": 4,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-020",
+      "dish_key": "dish_20",
+      "name": "Харчо",
+      "status": "ok",
+      "prediction_file": "dish_20.json",
+      "reference": {
+        "kcal": 486.0,
+        "protein": 20.3,
+        "fat": 15.8,
+        "carbs": 64.8
+      },
+      "predicted": {
+        "kcal": 554.0,
+        "protein": 43.5,
+        "fat": 17.8,
+        "carbs": 46.5
+      },
+      "errors_percent": {
+        "kcal": 13.9918,
+        "protein": 114.2857,
+        "fat": 12.6582,
+        "carbs": 28.2407
+      },
+      "signed_errors_percent": {
+        "kcal": 13.9918,
+        "protein": 114.2857,
+        "fat": 12.6582,
+        "carbs": -28.2407
+      },
+      "mae_percent": 42.2941,
+      "hits": {
+        "kcal": true,
+        "protein": false,
+        "fat": true,
+        "carbs": false
+      },
+      "match_percent": 50.0,
+      "reference_ingredients": 6,
+      "predicted_components": 3,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-021",
+      "dish_key": "dish_21",
+      "name": "Говядина с лапшой удон",
+      "status": "ok",
+      "prediction_file": "dish_21.json",
+      "reference": {
+        "kcal": 704.0,
+        "protein": 38.0,
+        "fat": 42.0,
+        "carbs": 42.0
+      },
+      "predicted": {
+        "kcal": 487.0,
+        "protein": 31.0,
+        "fat": 19.0,
+        "carbs": 45.0
+      },
+      "errors_percent": {
+        "kcal": 30.8239,
+        "protein": 18.4211,
+        "fat": 54.7619,
+        "carbs": 7.1429
+      },
+      "signed_errors_percent": {
+        "kcal": -30.8239,
+        "protein": -18.4211,
+        "fat": -54.7619,
+        "carbs": 7.1429
+      },
+      "mae_percent": 27.7874,
+      "hits": {
+        "kcal": false,
+        "protein": true,
+        "fat": false,
+        "carbs": true
+      },
+      "match_percent": 50.0,
+      "reference_ingredients": 6,
+      "predicted_components": 5,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-022",
+      "dish_key": "dish_22",
+      "name": "Салат Цезарь",
+      "status": "ok",
+      "prediction_file": "dish_22.json",
+      "reference": {
+        "kcal": 680.0,
+        "protein": 45.5,
+        "fat": 48.5,
+        "carbs": 32.5
+      },
+      "predicted": {
+        "kcal": 536.0,
+        "protein": 47.6,
+        "fat": 24.7,
+        "carbs": 31.0
+      },
+      "errors_percent": {
+        "kcal": 21.1765,
+        "protein": 4.6154,
+        "fat": 49.0722,
+        "carbs": 4.6154
+      },
+      "signed_errors_percent": {
+        "kcal": -21.1765,
+        "protein": 4.6154,
+        "fat": -49.0722,
+        "carbs": -4.6154
+      },
+      "mae_percent": 19.8699,
+      "hits": {
+        "kcal": false,
+        "protein": true,
+        "fat": false,
+        "carbs": true
+      },
+      "match_percent": 50.0,
+      "reference_ingredients": 7,
+      "predicted_components": 8,
+      "warnings": []
+    },
+    {
+      "dish_id": "NUT-01-023",
+      "dish_key": "dish_23",
+      "name": "Паста Карбонара",
+      "status": "ok",
+      "prediction_file": "dish_23.json",
+      "reference": {
+        "kcal": 898.0,
+        "protein": 33.5,
+        "fat": 65.8,
+        "carbs": 48.5
+      },
+      "predicted": {
+        "kcal": 581.0,
+        "protein": 29.4,
+        "fat": 26.9,
+        "carbs": 53.6
+      },
+      "errors_percent": {
+        "kcal": 35.3007,
+        "protein": 12.2388,
+        "fat": 59.1185,
+        "carbs": 10.5155
+      },
+      "signed_errors_percent": {
+        "kcal": -35.3007,
+        "protein": -12.2388,
+        "fat": -59.1185,
+        "carbs": 10.5155
+      },
+      "mae_percent": 29.2934,
+      "hits": {
+        "kcal": false,
+        "protein": true,
+        "fat": false,
+        "carbs": true
+      },
+      "match_percent": 50.0,
+      "reference_ingredients": 7,
+      "predicted_components": 4,
+      "warnings": []
+    }
+  ],
+  "failed_dishes": []
+}
